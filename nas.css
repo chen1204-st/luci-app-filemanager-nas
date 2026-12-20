@@ -1,6 +1,31 @@
 /* 限定到文件管理器，不覆盖其余 LuCI 页面 */
 @font-face{font-family:NASMi;src:local("MiSans Regular"),url("/luci-static/resources/view/system/fmnas/MiSans.woff2") format("woff2");font-display:swap}
-#maincontent:has(#file-manager-container[data-nas]){padding-top:18px!important;background:#edf2fa!important;min-height:100vh}
+#maincontent:has(#file-manager-container[data-nas]){padding-top:18px!important;background:#edf2fa!important;min-height:0!important}
+/* In Argon the header and the main panel share one viewport. */
+.main:has(.main-right #file-manager-container[data-nas]){overflow:clip!important}
+.main-right:has(#file-manager-container[data-nas]){
+  display:flex!important;flex-direction:column;height:100dvh!important;min-height:0!important;overflow:clip!important
+}
+.main-right:has(#file-manager-container[data-nas])>header{flex:none}
+.main-right #maincontent:has(#file-manager-container[data-nas]){
+  flex:1 1 0;min-height:0!important;padding-bottom:12px!important;overflow:clip!important
+}
+.main-right #maincontent:has(#file-manager-container[data-nas])>:is(.container,#view),
+.main-right #view:has(#file-manager-container[data-nas]){
+  height:100%!important;min-height:0!important;padding-block:0!important;margin-block:0!important
+}
+.main-right #maincontent:has(#file-manager-container[data-nas])>footer,
+.main-right #view:has(#file-manager-container[data-nas])>.cbi-page-actions:not(:has(*)){display:none!important}
+.main-right #file-manager-container[data-nas]{--nas-pane-height:100%;height:100%!important;display:flex;flex-direction:column;overflow:clip}
+.main-right #file-manager-container[data-nas]>.file-manager-header{flex:none}
+.main-right #file-manager-container[data-nas]>#tab-group{display:contents}
+.main-right #file-manager-container[data-nas]>#tab-group>.cbi-tabmenu{flex:none}
+.main-right #file-manager-container[data-nas]>.cbi-tabcontainer-content{flex:1 1 0;min-height:0;overflow:clip}
+.main-right #file-manager-container[data-nas]>.cbi-tabcontainer-content>div:is(#content-filemanager,#content-help,#content-settings,#content-editor){
+  height:100%!important;min-height:0!important;max-height:100%!important;overscroll-behavior:contain
+}
+.main-right #file-manager-container[data-nas] #content-filemanager{overflow:clip}
+#file-manager-container[data-nas] :is(#file-list-container,.nf-side,#editor-textarea,.hexedit-content){overscroll-behavior:contain}
 #maincontent:has(#file-manager-container[data-nas])>.container{padding-top:0!important;margin-top:0!important}
 #file-manager-container[data-nas]{
   --ink:#273348;--soft:#73819a;--line:#e8edf4;--blue:#2176ed;--pale:#e7f1ff;
@@ -24,7 +49,7 @@
 #file-manager-container[data-nas] .cbi-tabcontainer-content>div:not(#content-filemanager){padding:20px!important;max-width:100%;overflow:auto;max-height:calc(100dvh - 150px);background:#fff;color:var(--ink)}
 #file-manager-container[data-nas] #content-filemanager:not([style*="none"]){
   display:grid!important;grid-template-columns:168px minmax(0,1fr);
-  grid-template-rows:auto auto minmax(0,1fr) 38px;height:max(435px,calc(100dvh - 148px));padding:0!important;margin:0!important;position:relative;
+  grid-template-rows:auto auto minmax(0,1fr) 38px;height:var(--nas-pane-height,max(435px,calc(100dvh - 148px)));padding:0!important;margin:0!important;position:relative;
   background:white;border:0!important
 }
 #file-manager-container[data-nas] .nf-side{grid-area:1/1/5/2;padding:0 12px;background:#f6f8fc;border-right:1px solid var(--line);overflow:auto}

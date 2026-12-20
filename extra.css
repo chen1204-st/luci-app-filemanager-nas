@@ -1,11 +1,11 @@
 #file-manager-container[data-nas] {
- & .cbi-tabcontainer-content>div:is(#content-editor,#content-settings):not(#content-filemanager){height:max(435px,calc(100dvh - 148px));max-height:none;padding:0!important;background:#f6f8fc}
+ & .cbi-tabcontainer-content>div:is(#content-editor,#content-settings):not(#content-filemanager){height:var(--nas-pane-height,max(435px,calc(100dvh - 148px)));max-height:none;padding:0!important;background:#f6f8fc}
  & #content-editor,#content-settings,#content-help{margin:0!important}
  & #editor-container #line-numbers>div{line-height:24px!important;height:24px!important;font-size:14px!important}
  & #settings-form{display:block!important}
  & #settings-form>.cbi-page-actions{background:transparent!important;border:none!important;padding:0!important}
  & #content-settings h3{background:none!important;padding:0!important;box-shadow:none!important}
- & .cbi-tabcontainer-content>#content-help:not(#content-filemanager){width:100%!important;height:max(435px,calc(100dvh - 148px))!important;border:0!important;resize:none!important}
+ & .cbi-tabcontainer-content>#content-help:not(#content-filemanager){width:100%!important;height:var(--nas-pane-height,max(435px,calc(100dvh - 148px)))!important;border:0!important;resize:none!important}
  & #hexedit-container{border:none!important}
  & #hexedit-container .hexedit-search-container{flex-direction:row!important}
  & #hexedit-container :is(.hexview-header,.hexview){flex:0 0 52%!important;width:52%!important}

@@ -1,11 +1,11 @@
 #!/bin/sh
-# NAS File Manager for LuCI 2.0.0
+# NAS File Manager for LuCI 2.0.1
 set -eu
 name=luci-app-filemanager-nas
-version=2.0.0-r0
+version=2.0.1-r0
 asset="$name-$version.apk"
-url="https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.0/$asset"
-sha=fa41782c2630e5531e284466b63fe96c61bb57dbe5a5fcef5abeb0138db487e3
+url="https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.1/$asset"
+sha=dc57ba6898c5e38edba94f974c22c5fa352877b1013418c011dea2652622fb4d
 cfg=/etc/config/filemanager_nas
 fail() { echo "错误 $*" >&2; exit 1; }
 installed() { apk info -e "$name" >/dev/null 2>&1; }
@@ -21,7 +21,7 @@ main() {
     op=${1:-menu}
     if [ "$op" = menu ]; then
         if ! ( : </dev/tty ) 2>/dev/null; then fail "请使用交互式 SSH 终端，或指定 install、uninstall、update、check"; fi
-        printf '\n%s\n\n' 'NAS 文件管理器 · 2.0.0'
+        printf '\n%s\n\n' 'NAS 文件管理器 · 2.0.1'
         printf '%s\n' '  1  安装独立插件' '  2  卸载独立插件（保留设置）' '  3  更新独立插件' '  0  退出'
         while :; do
             printf '\n请选择 [1/2/3/0] '

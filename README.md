@@ -13,7 +13,7 @@
 ![iStoreOS 文件管理器列表视图，含常用目录、面包屑、搜索框和文件权限](screenshots/browse.jpg)
 
 > [!IMPORTANT]
-> **v2.0.0 · 独立 APK**　实测 iStoreOS 25.12.6 x86_64。仅依赖 LuCI 基础包，不需要官方文件管理器或中文包。权限涵盖整个文件系统，请仅向可信管理员开放。
+> **v2.0.1 · 独立 APK**　实测 iStoreOS 25.12.6 x86_64。仅依赖 LuCI 基础包，不需要官方文件管理器或中文包。权限涵盖整个文件系统，请仅向可信管理员开放。
 
 <a id="install"></a>
 <a id="uninstall"></a>
@@ -40,12 +40,12 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 <summary>校验脚本后打开菜单</summary>
 
 ```sh
-(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh -o "$f" && echo "7c70a26229c805fc726d9f195dbece934d830638dafd8681f4aa0b6b593d22d5  $f" | sha256sum -c - && sh "$f")
+(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh -o "$f" && echo "978a4b19eec8475697a1298df964e2517dac1078c77b362df1a56eb5f0e32446  $f" | sha256sum -c - && sh "$f")
 ```
 
 </details>
 
-[下载独立 APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.0/luci-app-filemanager-nas-2.0.0-r0.apk)　·　[版本说明](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/tag/v2.0.0)
+[下载独立 APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.1/luci-app-filemanager-nas-2.0.1-r0.apk)　·　[版本说明](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/tag/v2.0.1)
 
 <a id="gallery"></a>
 ## 界面实拍
@@ -81,15 +81,15 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 <details>
 <summary>离线安装及校验</summary>
 
-下载 [install.sh](install.sh) 和 [APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.0/luci-app-filemanager-nas-2.0.0-r0.apk) 到同一目录。核对以下 SHA-256 后再执行安装命令。APK 为自建未签名包，脚本会校验文件并仅对当次本地安装使用 `--allow-untrusted`，不修改系统信任配置。
+下载 [install.sh](install.sh) 和 [APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.1/luci-app-filemanager-nas-2.0.1-r0.apk) 到同一目录。核对以下 SHA-256 后再执行安装命令。APK 为自建未签名包，脚本会校验文件并仅对当次本地安装使用 `--allow-untrusted`，不修改系统信任配置。
 
 ```text
-7c70a26229c805fc726d9f195dbece934d830638dafd8681f4aa0b6b593d22d5  install.sh
-fa41782c2630e5531e284466b63fe96c61bb57dbe5a5fcef5abeb0138db487e3  luci-app-filemanager-nas-2.0.0-r0.apk
+978a4b19eec8475697a1298df964e2517dac1078c77b362df1a56eb5f0e32446  install.sh
+dc57ba6898c5e38edba94f974c22c5fa352877b1013418c011dea2652622fb4d  luci-app-filemanager-nas-2.0.1-r0.apk
 ```
 
 ```sh
-FMNAS_APK="$PWD/luci-app-filemanager-nas-2.0.0-r0.apk" sh install.sh install
+FMNAS_APK="$PWD/luci-app-filemanager-nas-2.0.1-r0.apk" sh install.sh install
 ```
 
 卸载时使用 `sh install.sh uninstall`，仅查看状态可用 `sh install.sh check`。离线执行需要已安装 luci-base。
@@ -103,7 +103,7 @@ FMNAS_APK="$PWD/luci-app-filemanager-nas-2.0.0-r0.apk" sh install.sh install
 
 ```sh
 node pack.cjs payload /path/to/Regular.woff2 /path/to/MiSans-license.pdf
-python3 apk.py payload luci-app-filemanager-nas-2.0.0-r0.apk
+python3 apk.py payload luci-app-filemanager-nas-2.0.1-r0.apk
 ```
 
 构建会合并独立菜单、权限、前端、中文 PO、辅助模块和许可文件。更改版本后需要同步调整 apk.py、install.sh 中的版本与摘要。
