@@ -1,0 +1,15 @@
+#file-manager-container[data-nas] #content-help .nf-guide{max-width:1060px;margin:0 auto;color:var(--ink);overflow-wrap:anywhere;text-align:left}
+#file-manager-container[data-nas] #content-help .nf-guide :is(h1,h2,h3,p){background:none;border:0;padding:0;margin:0;font-family:inherit;text-align:left;color:inherit}
+#file-manager-container[data-nas] #content-help .nf-guide>h2{font-size:18px;font-weight:600;line-height:1.5;margin-bottom:14px}
+#file-manager-container[data-nas] #content-help .nf-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#file-manager-container[data-nas] #content-help .nf-guide-grid section{padding:15px 18px;border-radius:10px;border:1px solid var(--line);background:#f8faff}
+#file-manager-container[data-nas] #content-help .nf-guide-grid h3{display:flex;align-items:center;gap:8px;color:#1565ce;font-size:15px;font-weight:600;line-height:1.5;margin-bottom:6px}
+#file-manager-container[data-nas] #content-help .nf-guide :is(p,li){font-size:14px;line-height:1.7;color:#465976}
+#file-manager-container[data-nas] #content-help .nf-guide details{margin-top:12px}
+#file-manager-container[data-nas] #content-help .nf-guide summary{display:list-item;cursor:pointer;color:var(--blue);font-size:14px;line-height:36px}
+#file-manager-container[data-nas] #content-help .nf-guide details :is(h1,h2){margin:14px 0 6px;font-size:16px;line-height:1.5;font-weight:600}
+#file-manager-container[data-nas] #content-help .nf-guide ol{margin:6px 0;padding-left:24px;list-style:decimal}
+@container(max-width:680px){
+  #file-manager-container[data-nas] #content-help .nf-guide-grid{grid-template-columns:1fr;gap:9px}
+  #file-manager-container[data-nas] #content-help .nf-guide-grid section{padding:12px 14px}
+}

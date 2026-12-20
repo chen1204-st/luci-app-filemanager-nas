@@ -1,0 +1,26 @@
+#file-manager-container[data-nas] .nf-dialog{
+  position:fixed!important;inset:0!important;margin:auto!important;padding:24px!important;
+  width:min(440px,calc(100vw - 28px))!important;height:fit-content!important;max-height:90dvh;
+  background:#fff!important;border:1px solid #edf1f6!important;border-radius:16px!important;
+  box-shadow:0 16px 60px #132f5930;color:#25354c;font:14px/1.5 NASMi,"Microsoft YaHei",sans-serif;text-align:left
+}
+.nf-dialog::backdrop{background:#14243d52;backdrop-filter:blur(3px)}
+.nf-dialog .nf-dialog-top{display:flex;align-items:flex-start;gap:14px}
+.nf-dialog .nf-danger-mark{display:grid;place-items:center;color:#e3464f;background:#ffeded;border-radius:14px;width:46px;height:46px;flex:none}
+#file-manager-container[data-nas] .nf-danger-mark svg{width:24px;height:24px}
+#file-manager-container[data-nas] #nf-delete-title{color:#21314c;font-size:18px!important;font-weight:600;line-height:26px;padding:0!important;margin:0!important;background:none;border:0;box-shadow:none}
+#file-manager-container[data-nas] #nf-delete-warning{font-size:13px;color:#707f96;line-height:20px;margin:4px 0 0!important;padding:0}
+#file-manager-container[data-nas] .nf-dialog button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0 18px;min-width:80px;border-radius:8px;font-size:14px;line-height:1;height:36px;background:#fff;color:#34425b;border:1px solid #dee3ed;box-shadow:none}
+#file-manager-container[data-nas] .nf-dialog .nf-close{margin:-6px -6px 0 auto;min-width:30px;padding:0;height:30px;border:none;color:#8491a6}
+#file-manager-container[data-nas] .nf-dialog button:hover{background:#f2f6fb}
+#file-manager-container[data-nas] .nf-dialog button:focus-visible{outline:2px solid #95bdfd;outline-offset:2px}
+#file-manager-container[data-nas] .nf-dialog .nf-confirm{background:#e3424e;color:#fff;border:none}
+#file-manager-container[data-nas] .nf-dialog .nf-confirm:hover{background:#cb3540}
+.nf-dialog .nf-dialog-actions{display:flex;justify-content:flex-end;gap:10px}
+#file-manager-container[data-nas] .nf-delete-list{list-style:none;max-height:min(240px,38dvh);overflow:auto;margin:19px 0 23px;padding:0 14px;background:#f5f7fb;border-radius:10px}
+#file-manager-container[data-nas] .nf-delete-list li{position:relative;padding:12px 0 12px 39px;margin:0;list-style:none;border-bottom:1px solid #e6ebf3}
+#file-manager-container[data-nas] .nf-delete-list li:last-child{border-bottom:0}
+.nf-delete-list li:before{content:"";position:absolute;left:2px;top:18px;width:21px;height:26px;border:1px solid #92b6de;background:linear-gradient(#bcd5f4,#bcd5f4) center 46%/60% 2px no-repeat,linear-gradient(#bcd5f4,#bcd5f4) center 68%/60% 2px no-repeat,#e5f1ff;border-radius:4px}
+.nf-delete-list li.is-folder:before{width:28px;height:20px;top:23px;border:none;background:linear-gradient(#75c5ff,#3281f5);box-shadow:0 -3px #2485ed}
+.nf-delete-list bdi{display:block;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px;color:#233653}
+.nf-delete-list bdi+bdi{margin-top:3px;font-size:12px;color:#70819a}

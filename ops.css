@@ -1,0 +1,29 @@
+#file-manager-container[data-nas] .nf-dialog::backdrop{background:transparent;backdrop-filter:none}
+#file-manager-container[data-nas]{
+ & .nf-tools .cbi-page-actions button[hidden]{display:none!important}
+ & .nf-menu{width:210px;max-height:calc(100dvh - 18px);overflow:auto;padding:6px}
+ & .nf-menu hr{margin:5px 8px;border:0;border-top:1px solid var(--line)}
+ & .nf-menu small{font-size:11px;color:var(--soft);margin-left:auto}
+ & .nf-menu .nf-danger:hover{background:#fff1f1!important}
+ & .nf-clip{position:fixed;left:-5000px}
+ & .nf-notices,& .nf-transfer,& .nf-dialog[open]{position:fixed!important;z-index:15000;inset:auto 0 32px!important;margin:auto!important;width:fit-content!important;max-width:calc(100vw - 24px);color:var(--ink)}
+ & .nf-notices{display:grid;gap:7px;max-height:40dvh;overflow:auto;padding:14px;bottom:6px!important}
+ & .nf-notices>div,& .nf-transfer,& .nf-dialog[open]{background:white;border-radius:12px!important;box-shadow:0 4px 20px #172f5626;border:1px solid #dbe5f2;padding:12px 16px!important}
+ & .nf-notices>div{display:flex;align-items:center;gap:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:min(480px,86vw)}
+ & .nf-notices>div:before{content:'✓';text-align:center;border-radius:50%;font-weight:bold;color:white;background:#16b68b;flex:0 0 21px}
+ & .nf-notices>.nf-fail:before{content:'!';background:#eb5059}
+ & .nf-notices button{color:var(--soft);background:none;border:0;font-size:20px;cursor:pointer}
+ & .nf-dialog[open]{display:flex;align-items:center;flex-wrap:wrap;gap:12px;max-width:min(620px,94vw);z-index:16000}
+ & .nf-dialog .nf-danger-mark{height:34px;width:34px;border-radius:10px}
+ & .nf-dialog .nf-close{display:none!important}
+ & .nf-dialog .nf-dialog-top{align-items:center;gap:10px;min-width:0}
+ & .nf-dialog #nf-delete-title{font-size:14px!important;overflow-wrap:anywhere;line-height:20px}
+ & .nf-dialog #nf-delete-warning{margin:0!important;font-size:12px}
+ & .nf-dialog .nf-dialog-actions{margin-left:auto}
+ & .nf-dialog button{min-width:58px;padding:0 12px;height:32px;font-size:13px}
+ & .nf-dialog summary{font-size:12px;color:var(--blue);cursor:pointer}
+ & .nf-dialog .nf-delete-list{margin:6px 0}
+ & .nf-transfer:not([hidden]){display:grid;gap:8px;width:min(330px,90vw)!important;overflow-wrap:anywhere;bottom:86px!important}
+ & .nf-transfer progress{width:100%;accent-color:var(--blue)}
+ & .nf-drop:not([hidden]){position:absolute;inset:6px;z-index:50;border-radius:12px;border:2px dashed var(--blue);background:#ebf5ffed;display:grid;place-items:center;color:var(--blue);pointer-events:none}
+}
