@@ -113,7 +113,7 @@
 #file-manager-container[data-nas] #file-table th:nth-child(3){width:82px!important}
 #file-manager-container[data-nas] #file-table th:nth-child(4){width:92px!important}
 #file-manager-container[data-nas] #file-table th:nth-child(5){width:161px!important}
-#file-manager-container[data-nas] #file-table th:last-child{width:150px!important}
+#file-manager-container[data-nas] #file-table th:last-child{width:124px!important}
 #file-manager-container[data-nas] #file-table .sort-button{border:0;background:none;color:#8293ad;box-shadow:none;min-width:14px;padding:0 3px;margin:0;font-size:13px}
 #file-manager-container[data-nas] #file-table .resizer{display:none}
 #file-manager-container[data-nas] #file-table tr{background:#fff!important}
@@ -128,7 +128,7 @@
 #file-manager-container[data-nas] #file-table tr[data-file-type=symlink] td:first-child a:before{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 62'%3E%3Cdefs%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%237bcaff'/%3E%3Cstop offset='1' stop-color='%233386f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='%232f83ee' d='M3 10q0-6 6-6h19q3 0 5 2l5 5h29q6 0 6 6v33H3z'/%3E%3Crect x='8' y='14' width='60' height='32' rx='4' fill='%23d9f1ff'/%3E%3Cpath fill='url(%23b)' d='M2 23q0-5 5-5h62q5 0 5 5l-2 29q0 6-7 6H11q-7 0-7-6z'/%3E%3C/svg%3E")
 }
-#file-manager-container[data-nas] #file-table input[type=checkbox]{appearance:auto!important;display:inline-block!important;position:static!important;opacity:1!important;width:15px!important;height:15px!important;vertical-align:middle;margin:0 4px!important;accent-color:var(--blue);cursor:pointer}
+#file-manager-container[data-nas] #file-table input[type=checkbox]{appearance:auto!important;display:inline-block!important;position:static!important;opacity:1!important;width:15px!important;height:15px!important;vertical-align:middle;margin:0 12px 0 0!important;flex:none;accent-color:var(--blue);cursor:pointer}
 #file-manager-container[data-nas] #file-table td:last-child>span{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:26px;height:28px;cursor:pointer;color:#7588a3!important;margin:0!important;border-radius:5px}
 #file-manager-container[data-nas] #file-table td:last-child>span:hover{color:var(--blue)!important;background:#dfebff}
 #file-manager-container[data-nas] #file-table .delete-button:hover{color:#d93e4a!important}
@@ -144,7 +144,7 @@
 #file-manager-container[data-nas][data-layout=grid] #file-table td:first-child{display:block;height:100%!important;padding:0 6px!important;text-align:center!important}
 #file-manager-container[data-nas][data-layout=grid] #file-table td:first-child a{padding-top:19px;line-height:24px;height:100%}
 #file-manager-container[data-nas][data-layout=grid] #file-table td:first-child a:before{display:block;width:65px;height:54px;margin:0 auto 6px;filter:drop-shadow(0 3px 3px #2d70cd20)}
-#file-manager-container[data-nas][data-layout=grid] #file-table td:last-child{display:flex;position:absolute;top:0;left:0;right:0;height:26px!important;padding:0 2px!important;justify-content:space-between;align-items:center;opacity:0;pointer-events:none}
+#file-manager-container[data-nas][data-layout=grid] #file-table td:last-child{display:flex;position:absolute;top:0;left:0;right:0;height:26px!important;padding:0 2px!important;justify-content:flex-end;align-items:center;opacity:0;pointer-events:none}
 #file-manager-container[data-nas][data-layout=grid] #file-table td:last-child>*{pointer-events:auto}
 #file-manager-container[data-nas][data-layout=grid] #file-table td:last-child>span{display:none}
 #file-manager-container[data-nas][data-layout=grid] #file-table .nf-more{display:flex}
@@ -197,7 +197,15 @@
   #file-manager-container[data-nas] #tab-group>.cbi-tabmenu{margin:0!important;height:46px;justify-content:center;gap:0;padding:0!important}
   #file-manager-container[data-nas] .cbi-tabmenu a{padding:0 7px!important}
   #file-manager-container[data-nas][data-layout=grid] #file-table tbody{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));padding:7px}
-  #file-manager-container[data-nas] #file-table th:last-child{width:76px!important}
+  #file-manager-container[data-nas] #file-table th:last-child{width:44px!important}
   #file-manager-container[data-nas] #file-table td:last-child>span{display:none}
   #file-manager-container[data-nas] #file-table .nf-more{display:inline-flex}
 }
+
+#file-manager-container[data-nas] #file-table .nf-entry{display:flex;align-items:center;min-width:0}
+#file-manager-container[data-nas] #file-table .nf-entry a{flex:1;min-width:0}
+#file-manager-container[data-nas][data-layout=grid] #file-table .nf-entry{height:100%}
+#file-manager-container[data-nas][data-layout=grid] #file-table .nf-entry input.select-checkbox{position:absolute!important;top:6px;left:6px;z-index:1;opacity:0!important}
+#file-manager-container[data-nas][data-layout=grid] #file-table tr:is(:hover,:focus-within,:has(input:checked)) .nf-entry input.select-checkbox{opacity:1!important}
+@media(hover:none){#file-manager-container[data-nas][data-layout=grid] #file-table .nf-entry input.select-checkbox{opacity:1!important}}
+@container(max-width:680px){#file-manager-container[data-nas] #file-table input[type=checkbox]{width:18px!important;height:18px!important;margin-right:8px!important}}

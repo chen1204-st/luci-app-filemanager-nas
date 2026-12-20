@@ -25,6 +25,12 @@ function edit(from,to,count=1){
 }
 edit(/view\.system\.filemanager\./g,'view.system.fmnas.',3);
 edit("'/etc/config/filemanager'","'/etc/config/filemanager_nas'");
+// Keep the six sortable columns intact. Selection belongs before the name.
+const selectHeader=js.match(/E\('input', \{\s*'type': 'checkbox',\s*'id': 'select-all-checkbox',[\s\S]*?\}\),/)[0];
+edit(selectHeader,'');
+edit(/_\('Name'\),\s*(?=E\('button')/,selectHeader.replace("'style': 'margin-right: 5px;'", "'aria-label': '全选'")+" _('Name'), ");
+edit('actions.push(checkbox);',"checkbox.setAttribute('aria-label', '选择 ' + file.name);");
+edit("E('td', {}, [nameLink])","E('td', {}, [E('span', {class: 'nf-entry'}, [checkbox, nameLink])])");
 edit('return viewContainer;', 'requestAnimationFrame(()=>mountNas(viewContainer)); return viewContainer;');
 edit(/\thandleDeleteSelected\(\) \{[\s\S]*?\n\t\},/,`\tasync handleDeleteSelected() {
     const paths=Array.from(selectedItems);
@@ -46,7 +52,7 @@ edit(/\tuploadFiles\(files\) \{[\s\S]*?\n\t\},/,'');
 function signal(event){return "document.getElementById('editor-container').dispatchEvent(new Event('"+event+"'));\n\t\t\t"}
 edit(/(?=popTimeout\(null, E\('p', _\('File "%s" uploaded successfully\.'\)\.format\(fileName\))/g,signal('nf-saved'),2);
 edit(/(?=pop\(null, E\('p', _\('Failed to (?:apply permissions to file|save file))/g,signal('nf-save-error'),2);
-const note='/* Modified for luci-app-filemanager-nas 2.0.2: independent view, Chinese UI and NAS actions. */\n';
+const note='/* Modified for luci-app-filemanager-nas 2.0.3: independent view, Chinese UI and NAS actions. */\n';
 const localize=s=>s.replace(/\b_\(/g,'nasZh(');
 js=localize(js);
 const dictionary='const translations='+JSON.stringify(zh)+';\nfunction nasZh(s){return translations[s] || _(s)}\n';

@@ -2,9 +2,9 @@
 
 # NAS 文件管理器
 
-**v2.0.2 · iStoreOS / OpenWrt LuCI 独立插件**
+**v2.0.3 · iStoreOS / OpenWrt LuCI 独立插件**
 
-[下载独立 APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.2/luci-app-filemanager-nas-2.0.2-r0.apk)　·　[版本说明](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/tag/v2.0.2)
+[下载独立 APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.3/luci-app-filemanager-nas-2.0.3-r0.apk)　·　[版本说明](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/tag/v2.0.3)
 
 [安装与更新](#install)　·　[界面实拍](#gallery)　·　[常用操作](#usage)　·　[兼容与维护](#compatibility)
 
@@ -15,7 +15,7 @@
 [![独立版文件列表与目录导航](screenshots/v2/browse.jpg)](screenshots/v2/browse.jpg)
 
 > [!IMPORTANT]
-> **v2.0.2 · 独立 APK**　实测 iStoreOS 25.12.6 x86_64。仅依赖 LuCI 基础包，不需要官方文件管理器或中文包。权限涵盖整个文件系统，请仅向可信管理员开放。
+> **v2.0.3 · 独立 APK**　实测 iStoreOS 25.12.6 x86_64。仅依赖 LuCI 基础包，不需要官方文件管理器或中文包。权限涵盖整个文件系统，请仅向可信管理员开放。
 
 <a id="install"></a>
 <a id="uninstall"></a>
@@ -47,7 +47,7 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 <summary>校验脚本后打开菜单</summary>
 
 ```sh
-(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh -o "$f" && echo "6eb0fcab72bba9fc624b5e1bd72bbb0667b160c5d34ccef7537a2f2f4db0d346  $f" | sha256sum -c - && sh "$f")
+(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh -o "$f" && echo "a93aaefca02229bd76713ac04440a1cc6395e090ae9e1939b3f0117b612c539c  $f" | sha256sum -c - && sh "$f")
 ```
 
 </details>
@@ -78,6 +78,7 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 | 操作 | 使用方法 |
 | --- | --- |
 | 返回上次访问的目录 | 点工具栏的后退、前进，或按 <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd>。点向上箭头进入父目录。 |
+| 选择文件 | 勾选名称左侧的方框，选中行会高亮。部分选中时表头显示半选，点击表头勾选框可全选或取消全选。 |
 | 查找文件 | 搜索框只筛选当前目录。手机上可展开目录抽屉，快速切换位置。 |
 | 移动文件 | 勾选项目后按 <kbd>Ctrl</kbd> + <kbd>X</kbd>，进入目标目录后按 <kbd>Ctrl</kbd> + <kbd>V</kbd>。同名项会跳过。 |
 | 复制路径 | 右键选择「复制路径」，或勾选后按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>。 |
@@ -95,15 +96,15 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 <details>
 <summary>离线安装及校验</summary>
 
-下载 [install.sh](install.sh) 和 [APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.2/luci-app-filemanager-nas-2.0.2-r0.apk) 到同一目录。核对以下 SHA-256 后再执行安装命令。APK 为自建未签名包，脚本会校验文件并仅对当次本地安装使用 `--allow-untrusted`，不修改系统信任配置。
+下载 [install.sh](install.sh) 和 [APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.3/luci-app-filemanager-nas-2.0.3-r0.apk) 到同一目录。核对以下 SHA-256 后再执行安装命令。APK 为自建未签名包，脚本会校验文件并仅对当次本地安装使用 `--allow-untrusted`，不修改系统信任配置。
 
 ```text
-6eb0fcab72bba9fc624b5e1bd72bbb0667b160c5d34ccef7537a2f2f4db0d346  install.sh
-4433f8f88f7c49e5c313a73f9e84e495cedae8bd335d013632ee14b8a95e9034  luci-app-filemanager-nas-2.0.2-r0.apk
+a93aaefca02229bd76713ac04440a1cc6395e090ae9e1939b3f0117b612c539c  install.sh
+26bfe5aaad1ab7a77107d20138c71fda9cabff7df1f503064d4d3874eb1f0d10  luci-app-filemanager-nas-2.0.3-r0.apk
 ```
 
 ```sh
-FMNAS_APK="$PWD/luci-app-filemanager-nas-2.0.2-r0.apk" sh install.sh install
+FMNAS_APK="$PWD/luci-app-filemanager-nas-2.0.3-r0.apk" sh install.sh install
 ```
 
 卸载时使用 `sh install.sh uninstall`，仅查看状态可用 `sh install.sh check`。离线执行需要已安装 luci-base。
@@ -117,7 +118,7 @@ FMNAS_APK="$PWD/luci-app-filemanager-nas-2.0.2-r0.apk" sh install.sh install
 
 ```sh
 node pack.cjs payload /path/to/Regular.woff2 /path/to/MiSans-license.pdf
-python3 apk.py payload luci-app-filemanager-nas-2.0.2-r0.apk
+python3 apk.py payload luci-app-filemanager-nas-2.0.3-r0.apk
 ```
 
 构建会合并独立菜单、权限、前端、中文 PO、辅助模块和许可文件。更改版本后需要同步调整 apk.py、install.sh 中的版本与摘要。

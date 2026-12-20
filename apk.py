@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 NAME = "luci-app-filemanager-nas"
-VERSION = "2.0.2-r0"
+VERSION = "2.0.3-r0"
 EPOCH = 1735689600
 
 
