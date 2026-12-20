@@ -6,7 +6,7 @@
 
 沿用 LuCI 的登录和文件权限，无需额外服务或端口。
 
-[一键安装](#install)　·　[一键卸载](#uninstall)　·　[界面实拍](#gallery)　·　[常用操作](#usage)　·　[兼容与维护](#compatibility)
+[安装与卸载](#install)　·　[界面实拍](#gallery)　·　[常用操作](#usage)　·　[兼容与维护](#compatibility)
 
 </div>
 
@@ -17,38 +17,30 @@
 > 脚本会核对官方前端的 SHA-256。文件不匹配时会停止，不会切换界面。
 
 <a id="install"></a>
-## SSH 一键安装
+<a id="uninstall"></a>
+## SSH 一键安装与卸载
 
-先保存正在编辑的文件。用 `root` 登录路由器的 SSH 终端，复制下面整行执行。简版命令直接运行仓库脚本。如需先校验脚本，请展开下方的校验版命令。
+先保存正在编辑的文件，用 `root` 登录路由器的交互式 SSH 终端。复制下面这一行执行，输入数字后按回车。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh | sh
 ```
 
-安装成功后刷新 LuCI，打开 **系统 → 文件管理器**。要更改起始目录，在 **设置 → 当前目录** 填入已有目录的完整路径并保存。
+| 输入 | 操作 |
+| :---: | --- |
+| **1** | 安装 NAS 界面 |
+| **2** | 卸载 NAS 界面，恢复官方界面，保留原插件、中文包、个人文件和设置 |
+| **0** | 退出，不做修改 |
 
-<a id="uninstall"></a>
-## SSH 一键卸载
-
-执行后刷新 LuCI 即可恢复官方界面。**保留原插件、中文包、个人文件和设置。**
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh | sh -s -- uninstall
-```
+操作完成后刷新 LuCI，打开 **系统 → 文件管理器**。要更改起始目录，在 **设置 → 当前目录** 填入已有目录的完整路径并保存。
 
 <details>
-<summary>校验版命令 · 先验证脚本 SHA-256，再执行安装或卸载</summary>
+<summary>校验版命令 · 验证脚本 SHA-256 后打开同一菜单</summary>
 
-**安装**
-
-```sh
-(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh -o "$f" && echo "2094008249a04637dfbc7a63e82882cf6ae7f908b4dcce598bdeb4196f6f7499  $f" | sha256sum -c - && sh "$f" install)
-```
-
-**卸载**
+上面的简版命令直接运行仓库脚本。需要先验证下载内容时，改用下面这一行。
 
 ```sh
-(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh -o "$f" && echo "2094008249a04637dfbc7a63e82882cf6ae7f908b4dcce598bdeb4196f6f7499  $f" | sha256sum -c - && sh "$f" uninstall)
+(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh -o "$f" && echo "37c385f7c322a643dbcda5292b2ab086e29a1af3ac2dc87b159438a515e3fc38  $f" | sha256sum -c - && sh "$f")
 ```
 
 </details>
@@ -96,13 +88,14 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 <details>
 <summary><strong>离线运行与校验值</strong></summary>
 
-将 [install.sh](install.sh) 下载后传到路由器，在脚本所在目录运行 `sha256sum install.sh`。确认与下方 v1.0.0 校验值一致后，按需执行其中一条命令。缺少官方插件时仍需访问软件源。
+将 [install.sh](install.sh) 下载后传到路由器，在脚本所在目录运行 `sha256sum install.sh`。确认与下方 v1.1.0 校验值一致后，按需执行其中一条命令。缺少官方插件时仍需访问软件源。
 
 ```text
-2094008249a04637dfbc7a63e82882cf6ae7f908b4dcce598bdeb4196f6f7499
+37c385f7c322a643dbcda5292b2ab086e29a1af3ac2dc87b159438a515e3fc38
 ```
 
 ```sh
+sh install.sh            # 打开交互菜单
 sh install.sh check      # 仅检查兼容性
 sh install.sh install    # 安装 NAS 界面
 sh install.sh uninstall  # 恢复官方界面
