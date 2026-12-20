@@ -19,10 +19,10 @@
 <a id="install"></a>
 ## SSH 一键安装
 
-先保存正在编辑的文件。用 `root` 登录路由器的 SSH 终端，复制下面整行执行。命令会下载脚本、验证校验值，再执行安装。
+先保存正在编辑的文件。用 `root` 登录路由器的 SSH 终端，复制下面整行执行。简版命令直接运行仓库脚本。如需先校验脚本，请展开下方的校验版命令。
 
 ```sh
-(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh -o "$f" && echo "2094008249a04637dfbc7a63e82882cf6ae7f908b4dcce598bdeb4196f6f7499  $f" | sha256sum -c - && sh "$f" install)
+curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh | sh
 ```
 
 安装成功后刷新 LuCI，打开 **系统 → 文件管理器**。要更改起始目录，在 **设置 → 当前目录** 填入已有目录的完整路径并保存。
@@ -33,8 +33,25 @@
 执行后刷新 LuCI 即可恢复官方界面。**保留原插件、中文包、个人文件和设置。**
 
 ```sh
+curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh | sh -s -- uninstall
+```
+
+<details>
+<summary>校验版命令 · 先验证脚本 SHA-256，再执行安装或卸载</summary>
+
+**安装**
+
+```sh
+(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh -o "$f" && echo "2094008249a04637dfbc7a63e82882cf6ae7f908b4dcce598bdeb4196f6f7499  $f" | sha256sum -c - && sh "$f" install)
+```
+
+**卸载**
+
+```sh
 (f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh -o "$f" && echo "2094008249a04637dfbc7a63e82882cf6ae7f908b4dcce598bdeb4196f6f7499  $f" | sha256sum -c - && sh "$f" uninstall)
 ```
+
+</details>
 
 <a id="gallery"></a>
 ## 界面实拍
