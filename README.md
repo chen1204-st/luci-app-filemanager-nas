@@ -6,21 +6,20 @@
 
 沿用 LuCI 的登录和文件权限，无需额外服务或端口。
 
-[安装与卸载](#install)　·　[界面实拍](#gallery)　·　[常用操作](#usage)　·　[兼容与维护](#compatibility)
+[安装与更新](#install)　·　[界面实拍](#gallery)　·　[常用操作](#usage)　·　[兼容与维护](#compatibility)
 
 </div>
 
 ![iStoreOS 文件管理器列表视图，含常用目录、面包屑、搜索框和文件权限](screenshots/browse.jpg)
 
 > [!IMPORTANT]
-> **已验证环境**　iStoreOS 25.12.6 · x86_64 · `luci-app-filemanager 26.351.65177~4574ce5`  
-> 脚本会核对官方前端的 SHA-256。文件不匹配时会停止，不会切换界面。
+> **v2.0.0 · 独立 APK**　实测 iStoreOS 25.12.6 x86_64。仅依赖 LuCI 基础包，不需要官方文件管理器或中文包。权限涵盖整个文件系统，请仅向可信管理员开放。
 
 <a id="install"></a>
 <a id="uninstall"></a>
-## SSH 一键安装与卸载
+## SSH 一键安装、卸载与更新
 
-先保存正在编辑的文件，用 `root` 登录路由器的交互式 SSH 终端。复制下面这一行执行，输入数字后按回车。
+先保存正在编辑的文件，用 root 登录路由器的交互式 SSH 终端。复制这一行，输入数字后按回车。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh | sh
@@ -28,22 +27,25 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 
 | 输入 | 操作 |
 | :---: | --- |
-| **1** | 安装 NAS 界面 |
-| **2** | 卸载 NAS 界面，恢复官方界面，保留原插件、中文包、个人文件和设置 |
-| **0** | 退出，不做修改 |
+| **1** | 安装独立版，首次安装时沿用已有官方插件的目录和界面设置 |
+| **2** | 卸载独立版，保留个人文件和独立设置 |
+| **3** | 将独立版更新到脚本指定版本 |
+| **0** | 退出 |
 
-操作完成后刷新 LuCI，打开 **系统 → 文件管理器**。要更改起始目录，在 **设置 → 当前目录** 填入已有目录的完整路径并保存。
+刷新 LuCI，进入 **系统 → NAS 文件管理器**。在 **设置 → 当前目录** 中填写已有目录的完整路径并保存。
+
+**从 1.x 迁移**　2.x 采用独立菜单，脚本不会自动删除官方包或改写它的界面。首次安装时，如存在 `/etc/config/filemanager` 且尚无独立配置，会将它复制到 `/etc/config/filemanager_nas`。请在移除原版前确认新入口和设置正常。
 
 <details>
-<summary>校验版命令 · 验证脚本 SHA-256 后打开同一菜单</summary>
-
-上面的简版命令直接运行仓库脚本。需要先验证下载内容时，改用下面这一行。
+<summary>校验脚本后打开菜单</summary>
 
 ```sh
-(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh -o "$f" && echo "37c385f7c322a643dbcda5292b2ab086e29a1af3ac2dc87b159438a515e3fc38  $f" | sha256sum -c - && sh "$f")
+(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh -o "$f" && echo "7c70a26229c805fc726d9f195dbece934d830638dafd8681f4aa0b6b593d22d5  $f" | sha256sum -c - && sh "$f")
 ```
 
 </details>
+
+[下载独立 APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.0/luci-app-filemanager-nas-2.0.0-r0.apk)　·　[版本说明](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/tag/v2.0.0)
 
 <a id="gallery"></a>
 ## 界面实拍
@@ -74,40 +76,38 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 <a id="compatibility"></a>
 ## 兼容与维护
 
-<details>
-<summary><strong>安装依赖与版本检查</strong></summary>
-
-在线命令需要 `curl`、`mktemp`、`sha256sum` 和可访问 GitHub 的网络。若缺少[官方文件管理器](https://github.com/openwrt/luci/tree/master/applications/luci-app-filemanager)，脚本会通过 APK 软件源安装，并尝试补齐简体中文包。若软件源仅提供不兼容版本，脚本会保留已安装的官方插件并停止切换。
-
-上传和移动依赖原插件的 LuCI 权限，以及支持 `mv -nT` 的系统。界面优先使用本机可用的 MiSans，仓库不分发字体文件。
-
-已用路由器上的原文件副本验证重复安装、重复卸载、菜单恢复和不兼容版本保护。未在全新固件上测试自动安装依赖。
-
-</details>
+适用于带 apk-tools 和 LuCI 的系统。已验证 iStoreOS 25.12.6 x86_64 上的安装、同版本更新、卸载、重装、中文显示、文本保存和十六进制切换。其他架构和跨版本升级尚未实测。脚本使用 curl、mktemp、sha256sum 和 apk。上传、移动需要支持 `mv -nT` 的系统和 LuCI 文件权限。
 
 <details>
-<summary><strong>离线运行与校验值</strong></summary>
+<summary>离线安装及校验</summary>
 
-将 [install.sh](install.sh) 下载后传到路由器，在脚本所在目录运行 `sha256sum install.sh`。确认与下方 v1.1.0 校验值一致后，按需执行其中一条命令。缺少官方插件时仍需访问软件源。
+下载 [install.sh](install.sh) 和 [APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.0/luci-app-filemanager-nas-2.0.0-r0.apk) 到同一目录。核对以下 SHA-256 后再执行安装命令。APK 为自建未签名包，脚本会校验文件并仅对当次本地安装使用 `--allow-untrusted`，不修改系统信任配置。
 
 ```text
-37c385f7c322a643dbcda5292b2ab086e29a1af3ac2dc87b159438a515e3fc38
+7c70a26229c805fc726d9f195dbece934d830638dafd8681f4aa0b6b593d22d5  install.sh
+fa41782c2630e5531e284466b63fe96c61bb57dbe5a5fcef5abeb0138db487e3  luci-app-filemanager-nas-2.0.0-r0.apk
 ```
 
 ```sh
-sh install.sh            # 打开交互菜单
-sh install.sh check      # 仅检查兼容性
-sh install.sh install    # 安装 NAS 界面
-sh install.sh uninstall  # 恢复官方界面
+FMNAS_APK="$PWD/luci-app-filemanager-nas-2.0.0-r0.apk" sh install.sh install
 ```
+
+卸载时使用 `sh install.sh uninstall`，仅查看状态可用 `sh install.sh check`。离线执行需要已安装 luci-base。
 
 </details>
 
 <details>
-<summary><strong>源码构建与升级</strong></summary>
+<summary>从源码构建</summary>
 
-在仓库根目录执行 `node pack.cjs`，将 JS、CSS 和 `view.sed` 合入 `installer.in`，生成自包含的安装脚本。修改源码后需在隔离环境重新验证并更新模块和脚本的校验值。
+需要 Node.js、Python 3.10+ 和小米官方 MiSans 4.009 Regular.woff2 与随附许可。使用一个不存在的输出目录。字体仅随应用分发，请按其许可使用。
 
-脚本单独生成 `filemanager-nas9.js`，保留官方前端。更新固件或插件可能恢复官方菜单，升级后请先检查版本兼容性。
+```sh
+node pack.cjs payload /path/to/Regular.woff2 /path/to/MiSans-license.pdf
+python3 apk.py payload luci-app-filemanager-nas-2.0.0-r0.apk
+```
+
+构建会合并独立菜单、权限、前端、中文 PO、辅助模块和许可文件。更改版本后需要同步调整 apk.py、install.sh 中的版本与摘要。
 
 </details>
+
+本项目基于 [OpenWrt LuCI 文件管理器](upstream/README.md) 开发。上游源码及许可文件保留在 [upstream](upstream/) 目录。界面使用小米 MiSans 字体。

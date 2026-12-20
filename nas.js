@@ -40,7 +40,7 @@ function mountNas(root) {
   if(!pane||!box||!actions||!table||!input||!tabs||!head?.querySelector('h2')||!go||!bar)return;
   root.dataset.nas='1';
   const css=make('style','',root);css.textContent=NAS_STYLE();
-  head.querySelector('h2').textContent='文件管理器';
+  head.querySelector('h2').textContent='NAS 文件管理器';
   head.querySelector('h2').prepend(icon('folder'));
   const browseTab=q('#tab-filemanager a');if(browseTab)browseTab.textContent='浏览';
   const sidebar=make('aside','nf-side',pane), tools=make('div','nf-tools',pane),
@@ -66,7 +66,7 @@ function mountNas(root) {
     view=mode;root.dataset.layout=mode;
     list.setAttribute('aria-pressed',String(mode==='list'));grid.setAttribute('aria-pressed',String(mode==='grid'));
     box.scrollTop=0;hide();
-    try{localStorage.setItem('luci-fm-layout',mode)}catch(e){}
+    try{localStorage.setItem('luci-fmnas-layout',mode)}catch(e){}
   }
   const back=button(nav,'up','上一级',()=>navTo(current.replace(/\/[^/]+\/?$/,'')||'/'));
   nav.prepend(back);
@@ -180,7 +180,7 @@ function mountNas(root) {
     pending=true;requestAnimationFrame(()=>{pending=false;paint()});
   });
   observer.observe(table,{childList:true,subtree:true});
-  try{if(localStorage.getItem('luci-fm-layout')==='list')view='list'}catch(e){}
+  try{if(localStorage.getItem('luci-fmnas-layout')==='list')view='list'}catch(e){}
   setView(view);paint();
   mountNasExtras(root,{q,make,icon,button,bar,status,idle,selection});
   new MutationObserver(()=>mountNasHelp(root)).observe(q('#content-help'),{childList:true});

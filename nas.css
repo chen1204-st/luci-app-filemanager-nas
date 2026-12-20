@@ -1,5 +1,5 @@
 /* 限定到文件管理器，不覆盖其余 LuCI 页面 */
-@font-face{font-family:NASMi;src:local("MiSans Regular"),url("/luci-static/resources/view/system/filemanager/MiSans.woff2") format("woff2");font-display:swap}
+@font-face{font-family:NASMi;src:local("MiSans Regular"),url("/luci-static/resources/view/system/fmnas/MiSans.woff2") format("woff2");font-display:swap}
 #maincontent:has(#file-manager-container[data-nas]){padding-top:18px!important;background:#edf2fa!important;min-height:100vh}
 #maincontent:has(#file-manager-container[data-nas])>.container{padding-top:0!important;margin-top:0!important}
 #file-manager-container[data-nas]{
