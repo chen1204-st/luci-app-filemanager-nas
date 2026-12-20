@@ -1,16 +1,18 @@
 <div align="center">
 
-# LuCI 文件管理器 · NAS 版
+# NAS 文件管理器
 
-**在 iStoreOS 里浏览目录、移动文件、编辑配置。**
+**v2.0.2 · iStoreOS / OpenWrt LuCI 独立插件**
 
-沿用 LuCI 的登录和文件权限，无需额外服务或端口。
+[下载独立 APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.2/luci-app-filemanager-nas-2.0.2-r0.apk)　·　[版本说明](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/tag/v2.0.2)
 
 [安装与更新](#install)　·　[界面实拍](#gallery)　·　[常用操作](#usage)　·　[兼容与维护](#compatibility)
 
 </div>
 
-![iStoreOS 文件管理器列表视图，含常用目录、面包屑、搜索框和文件权限](screenshots/browse.jpg)
+在 **系统 → NAS 文件管理器** 中浏览目录、移动文件和编辑配置。独立版内置中文，沿用 LuCI 登录，无需额外服务或端口。
+
+[![独立版文件列表与目录导航](screenshots/v2/browse.jpg)](screenshots/v2/browse.jpg)
 
 > [!IMPORTANT]
 > **v2.0.2 · 独立 APK**　实测 iStoreOS 25.12.6 x86_64。仅依赖 LuCI 基础包，不需要官方文件管理器或中文包。权限涵盖整个文件系统，请仅向可信管理员开放。
@@ -32,9 +34,14 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 | **3** | 将独立版更新到脚本指定版本 |
 | **0** | 退出 |
 
-刷新 LuCI，进入 **系统 → NAS 文件管理器**。在 **设置 → 当前目录** 中填写已有目录的完整路径并保存。
+已安装独立版的用户选 **3**。更新完成后刷新 LuCI，进入 **系统 → NAS 文件管理器**。在 **设置 → 当前目录** 中填写已有目录的完整路径并保存。
 
-**从 1.x 迁移**　2.x 采用独立菜单，脚本不会自动删除官方包或改写它的界面。首次安装时，如存在 `/etc/config/filemanager` 且尚无独立配置，会将它复制到 `/etc/config/filemanager_nas`。请在移除原版前确认新入口和设置正常。
+<details>
+<summary>从 1.x 迁移</summary>
+
+2.x 采用独立菜单，脚本不会自动删除官方包或改写它的界面。首次安装时，如存在 `/etc/config/filemanager` 且尚无独立配置，会将它复制到 `/etc/config/filemanager_nas`。请在移除原版前确认新入口和设置正常。
+
+</details>
 
 <details>
 <summary>校验脚本后打开菜单</summary>
@@ -45,18 +52,25 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 
 </details>
 
-[下载独立 APK](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/download/v2.0.2/luci-app-filemanager-nas-2.0.2-r0.apk)　·　[版本说明](https://github.com/chen1204-st/luci-app-filemanager-nas/releases/tag/v2.0.2)
-
 <a id="gallery"></a>
 ## 界面实拍
 
-以下截图来自 iStoreOS 实机。点击图片可查看原图。
+以下截图来自 iStoreOS 上的 v2.0.2 独立版，点击可查看原图。滚动长列表时，工具栏和底部状态栏保持可见。
 
 | 图标视图与右键菜单 | 文本编辑与行号 |
 | :---: | :---: |
-| [![图标视图中展开文件右键菜单](screenshots/grid.jpg)](screenshots/grid.jpg) | [![在文本编辑器中查看 LuCI 菜单定义](screenshots/editor.jpg)](screenshots/editor.jpg) |
+| [![图标视图中展开文件右键菜单](screenshots/v2/grid.jpg)](screenshots/v2/grid.jpg) | [![在文本编辑器中查看 LuCI 菜单定义](screenshots/v2/editor.jpg)](screenshots/v2/editor.jpg) |
 | **十六进制编辑与搜索** | **中文使用指南** |
-| [![按偏移量查看字节和解码文本](screenshots/hex.jpg)](screenshots/hex.jpg) | [![帮助页的六项中文操作指南](screenshots/guide.jpg)](screenshots/guide.jpg) |
+| [![按偏移量查看字节和解码文本](screenshots/v2/hex.jpg)](screenshots/v2/hex.jpg) | [![帮助页的六项中文操作指南](screenshots/v2/guide.jpg)](screenshots/v2/guide.jpg) |
+
+### 手机浏览与目录切换
+
+窄屏下可横向滑动长路径，打开目录抽屉即可切换位置。
+
+<p align="center">
+  <a href="screenshots/v2/mobile.jpg"><img src="screenshots/v2/mobile.jpg" alt="手机端文件列表" width="32%"></a>
+  <a href="screenshots/v2/drawer.jpg"><img src="screenshots/v2/drawer.jpg" alt="手机端目录抽屉" width="32%"></a>
+</p>
 
 <a id="usage"></a>
 ## 常用操作
@@ -76,7 +90,7 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 <a id="compatibility"></a>
 ## 兼容与维护
 
-适用于带 apk-tools 和 LuCI 的系统。已验证 iStoreOS 25.12.6 x86_64 上的安装、同版本更新、卸载、重装、中文显示、文本保存和十六进制切换。其他架构和跨版本升级尚未实测。脚本使用 curl、mktemp、sha256sum 和 apk。上传、移动需要支持 `mv -nT` 的系统和 LuCI 文件权限。
+适用于带 apk-tools 和 LuCI 的系统。已验证 iStoreOS 25.12.6 x86_64 上的安装、同版本更新、卸载、重装、中文显示、文本保存和十六进制切换。在 Argon 主题下从 2.0.0 依次更新至 2.0.1 和 2.0.2，验证了桌面和手机宽度下的列表滚动。其他架构尚未实测。脚本使用 curl、mktemp、sha256sum 和 apk。上传、移动需要支持 `mv -nT` 的系统和 LuCI 文件权限。
 
 <details>
 <summary>离线安装及校验</summary>
