@@ -87,6 +87,7 @@
 #file-manager-container[data-nas] .nf-views .nf-btn{height:30px}
 #file-manager-container[data-nas] .nf-btn[aria-pressed=true]{background:#fff!important;box-shadow:0 1px 5px #202d481c!important;color:var(--blue)!important}
 #file-manager-container[data-nas] .nf-crumbs{flex:1;display:flex;align-items:center;overflow:auto;scrollbar-width:none;gap:2px;min-width:0}
+#file-manager-container[data-nas] .nf-crumbs>*{flex:none;white-space:nowrap}
 #file-manager-container[data-nas] .nf-crumbs span{color:#a5b1c5;font-size:19px}
 #file-manager-container[data-nas] .nf-crumbs button:last-child{color:#25344b!important;font-weight:600}
 #file-manager-container[data-nas] .nf-address{display:none}

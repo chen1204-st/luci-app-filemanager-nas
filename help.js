@@ -44,6 +44,6 @@ function mountNasHelp(root) {
     content.lang='en';
     content.append(...pane.childNodes);
   }
-  add(guide,'p','NAS 文件管理器 2.0.1 · 基于 OpenWrt LuCI 开发 · 本软件使用小米 MiSans 字体');
+  add(guide,'p','NAS 文件管理器 2.0.2 · 基于 OpenWrt LuCI 开发 · 本软件使用小米 MiSans 字体');
   pane.append(guide);
 }

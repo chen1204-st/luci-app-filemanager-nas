@@ -46,7 +46,7 @@ edit(/\tuploadFiles\(files\) \{[\s\S]*?\n\t\},/,'');
 function signal(event){return "document.getElementById('editor-container').dispatchEvent(new Event('"+event+"'));\n\t\t\t"}
 edit(/(?=popTimeout\(null, E\('p', _\('File "%s" uploaded successfully\.'\)\.format\(fileName\))/g,signal('nf-saved'),2);
 edit(/(?=pop\(null, E\('p', _\('Failed to (?:apply permissions to file|save file))/g,signal('nf-save-error'),2);
-const note='/* Modified for luci-app-filemanager-nas 2.0.1: independent view, Chinese UI and NAS actions. */\n';
+const note='/* Modified for luci-app-filemanager-nas 2.0.2: independent view, Chinese UI and NAS actions. */\n';
 const localize=s=>s.replace(/\b_\(/g,'nasZh(');
 js=localize(js);
 const dictionary='const translations='+JSON.stringify(zh)+';\nfunction nasZh(s){return translations[s] || _(s)}\n';
