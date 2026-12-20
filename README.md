@@ -23,7 +23,7 @@
 先保存正在编辑的文件，用 `root` 登录路由器的交互式 SSH 终端。复制下面这一行执行，输入数字后按回车。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh | sh
 ```
 
 | 输入 | 操作 |
@@ -40,7 +40,7 @@ curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-na
 上面的简版命令直接运行仓库脚本。需要先验证下载内容时，改用下面这一行。
 
 ```sh
-(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/main/install.sh -o "$f" && echo "37c385f7c322a643dbcda5292b2ab086e29a1af3ac2dc87b159438a515e3fc38  $f" | sha256sum -c - && sh "$f")
+(f=$(mktemp) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/chen1204-st/luci-app-filemanager-nas/refs/heads/main/install.sh -o "$f" && echo "37c385f7c322a643dbcda5292b2ab086e29a1af3ac2dc87b159438a515e3fc38  $f" | sha256sum -c - && sh "$f")
 ```
 
 </details>
